@@ -1,6 +1,7 @@
 # EX-NO-12-ELGAMAL-ALGORITHM
 
 ## AIM:
+
 To Implement ELGAMAL ALGORITHM
 
 ## ALGORITHM:
@@ -25,9 +26,62 @@ To Implement ELGAMAL ALGORITHM
 
 ## Program:
 
+```
+#include <stdio.h>
+
+long long power(long long b, long long e, long long p)
+{
+    long long r = 1;
+    while (e > 0) {
+        r = (r * b) % p;
+        b = (b * b) % p;
+        e /= 2;
+    }
+    return r;
+}
+
+int main()
+{
+    long long p, g, x, y, m, k, c1, c2, d;
+
+    printf("Enter prime number: ");
+    scanf("%lld", &p);
+
+    printf("Enter generator: ");
+    scanf("%lld", &g);
+
+    printf("Enter private key: ");
+    scanf("%lld", &x);
+
+    y = power(g, x, p);
+    printf("Public key: %lld\n", y);
+
+    printf("Enter message: ");
+    scanf("%lld", &m);
+
+    printf("Enter random number k: ");
+    scanf("%lld", &k);
+
+    c1 = power(g, k, p);
+    c2 = (m * power(y, k, p)) % p;
+
+    printf("Encrypted message: (%lld, %lld)\n", c1, c2);
+
+    d = (c2 * power(c1, p - 1 - x, p)) % p;
+
+    printf("Decrypted message: %lld\n", d);
+
+    return 0;
+}
+```
 
 ## Output:
 
 
+<img width="1520" height="792" alt="image" src="https://github.com/user-attachments/assets/3d9878f0-ba50-4bdf-b9ad-bc63fe375474" />
+
+
+
 ## Result:
+
 The program is executed successfully.
